@@ -6,7 +6,7 @@
     Compara o hash SHA256 do TBoxWeb-<version>.exe contra o arquivo .sha256
     correspondente e reporta se bate ou não.
 
-.PARAMETER Version
+.PARAMETER VersionNumber
     Número da versão (ex: "0.0.2", "0.0.1-A").
 
 .PARAMETER Path
@@ -14,12 +14,12 @@
     releases/v<version>/TBoxWeb-<version>.exe.
 
 .EXAMPLE
-    .\scripts\verify-checksum.ps1 -Version "0.0.2"
+    .\scripts\verify-checksum.ps1 -VersionNumber "0.0.2"
 
     Verifica releases/v0.0.2/TBoxWeb-0.0.2.exe contra seu .sha256
 #>
 param(
-    [Parameter(Mandatory=$true)][string]$Version,
+    [Parameter(Mandatory=$true)][string]$VersionNumber,
     [string]$Path
 )
 
@@ -29,7 +29,8 @@ $RepoRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 if ($Path) {
     $ExePath = $Path
 } else {
-    $ExePath = Join-Path $RepoRoot "releases" "v$Version" "TBoxWeb-$Version.exe"
+    $ExePath = Join-Path (Join-Path $RepoRoot "releases") "v$VersionNumber"
+    $ExePath = Join-Path $ExePath "TBoxWeb-$VersionNumber.exe"
 }
 
 $ChecksumPath = "$ExePath.sha256"

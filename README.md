@@ -115,7 +115,7 @@ Este repositório **não usa CI/CD**. Novos releases são publicados manualmente
 2. **Publicar o release** (usando o script deste repo):
    ```powershell
    cd arkdark-T-Box-Web-releases
-   .\scripts\publish-release.ps1 -Version "0.0.3" -ExePath "D:\T-Box Web\dist\TBoxWeb.exe" -NotesFile "D:\T-Box Web\versoes\0.0.3.md"
+    .\scripts\publish-release.ps1 -VersionNumber "0.0.3" -ExePath "D:\T-Box Web\dist\TBoxWeb.exe" -NotesFile "D:\T-Box Web\versoes\0.0.3.md"
    ```
 
 3. O script `publish-release.ps1` fará:
