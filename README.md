@@ -65,6 +65,11 @@ sha256sum -c TBoxWeb-0.0.2.exe.sha256
 ```
 
 > Os arquivos `.sha256` seguem o formato `<hash>  <filename>` (compatível com `sha256sum`).
+>
+> **Ou use o script de verificação:**
+> ```powershell
+> .\scripts\verify-checksum.ps1 -VersionNumber "0.0.2"
+> ```
 
 ---
 
